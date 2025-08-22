@@ -17,7 +17,7 @@
 
 
 html{
-	background:url('../img/bg.jpg') #dbe4e6;
+	background: linear-gradient(to bottom, #1c58da, #34414d); margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center;;
 	overflow:hidden;
 }
 
@@ -394,11 +394,11 @@ section, footer, header, aside{
 }
 
 a.button{
-	background-color:#389dc1;
+	background-color:#000000;
 
-	background-image:-webkit-linear-gradient(top, #389dc1, #2687b4);
-	background-image:-moz-linear-gradient(top, #389dc1, #2687b4);
-	background-image:linear-gradient(top, #389dc1, #2687b4);
+	background-image:-webkit-linear-gradient(top, #000000, #000000);
+	background-image:-moz-linear-gradient(top, #000000, #000000);
+	background-image:linear-gradient(top, #000000, #000000);
 
 	border:1px solid #272e38;
 	border-radius:2px;

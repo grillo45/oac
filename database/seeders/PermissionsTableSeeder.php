@@ -34,6 +34,21 @@ class PermissionsTableSeeder extends Seeder
         $permission = Permission::create(['name' => 'admin.permissions.edit', 'description' => 'Editar Permiso']);
         $permission = Permission::create(['name' => 'admin.permissions.destroy', 'description' => 'Eliminar Permiso']);
 
+        $permission = Permission::create(['name' => 'personas.index', 'description' =>  'Listar Personas']);
+        $permission = Permission::create(['name' => 'personas.create', 'description' => 'Crear  Personas']);
+        $permission = Permission::create(['name' => 'personas.edit', 'description' =>   'Editar Personas']);
+        $permission = Permission::create(['name' => 'personas.detail', 'description' => 'Detalle Personas']);
+        $permission = Permission::create(['name' => 'personas.destroy', 'description' => 'Eliminar Personas']);
+        $permission = Permission::create(['name' => 'beneficios.create', 'description' => 'Crear Beneficios']);
+        $permission = Permission::create(['name' => 'beneficios.edit', 'description' => 'Editar Beneficios']);
+        $permission = Permission::create(['name' => 'beneficios.destroy', 'description' => 'Eliminar Beneficios']);
+        $permission = Permission::create(['name' => 'beneficios.assignment', 'description' => 'Asignar Nuevo Beneficios']);
+        $permission = Permission::create(['name' => 'beneficios.persona', 'description' => 'Resignar Beneficios']);
+        $permission = Permission::create(['name' => 'consulta.historico', 'description' => 'Consultar Historico']);
+
+        $permission = Permission::create(['name' => 'consulta.general', 'description' => 'Consulta General']);
+        $permission = Permission::create(['name' => 'consulta.beneficio', 'description' => 'Consulta por Beneficio']);
+
         //Roles
         $superAdmin = Role::create(['name' => 'Super Admin']);
         $admin = Role::create(['name' => 'Admin']);
@@ -52,8 +67,24 @@ class PermissionsTableSeeder extends Seeder
             'admin.permissions.index',
             'admin.permissions.create',
             'admin.permissions.edit',
-            'admin.permissions.destroy'
+            'admin.permissions.destroy',
+
+            'personas.index',
+            'personas.create',
+            'personas.edit',
+            'personas.detail',
+            'personas.destroy',
+            'beneficios.create',
+            'beneficios.edit',
+            'beneficios.destroy',
+            'beneficios.assignment',
+            'beneficios.persona',
+            'consulta.historico',
+
+            'consulta.general',
+            'consulta.beneficio',
         ]);
+        
         $admin->givePermissionTo([
             'admin.home',
             'admin.users.index',

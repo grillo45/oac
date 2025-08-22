@@ -10,8 +10,8 @@
     <meta content="" name="keywords">
 
     <!-- Favicons -->
-    <link href="favicons/favicon.ico" rel="icon">
-
+    <!--<link href="favicons/favicon.ico" rel="icon">-->
+    <link href="favicons/logo_oac.ico" rel="icon">
 
     <link href="css/reloj.css" rel="stylesheet">
 
@@ -19,7 +19,7 @@
 
 <body>
 
-    <div id="clock" class="light">
+    <div id="clock" class="dark">
         <div class="display">
             <div class="weekdays"></div>
             <div class="ampm"></div>
@@ -33,18 +33,17 @@
             @auth
                 <a href="{{ route('dashboard') }}" class="button">Dashboard</a>
             @else
-                <a href="{{ route('login') }}" class="button">Iniciar Sesión</a>
+                <a href="{{ route('login') }}" class="button">Iniciar </a>
             @endauth
         @endif
     </div>
-    <footer>
-        <div style=" color: white; text-align: center">
-            &copy; Copyright <a style="color:darkorange"
-               href="https://riacad.com/"><strong>RiaCAD Systems</strong></a>. Todos los Derechos
-            Reservados
+    <<footer>
+        <div style=" color: white; text-align: center"> SISTEMA OAC <a style="color:darkorange"
+               href="https://www.minpal.gob.ve/"><strong>MINPAL</strong></a>
         </div>
 
-    </footer><!-- End Footer -->
+    </footer> 
+    <!-- End Footer --> 
 
     <!-- JavaScript Includes -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.10.1/jquery.min.js"></script>

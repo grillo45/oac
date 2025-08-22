@@ -3,3 +3,58 @@
     height: 300px;
     object-fit: cover;
 }
+/* Estilos para el menú lateral en modo móvil */
+@media (max-width: 991.98px) { /* Este media query apunta a pantallas de tablets y móviles */
+    .main-sidebar,
+    .main-sidebar::before {
+        background-color: var(--sidebar-bg-color, #343a40) !important; /* Fondo sólido para el sidebar */
+        z-index: 1040 !important; /* Asegura que esté por encima de otros elementos (modales son 1050) */
+    }
+
+    /* Asegura que el fondo del sidebar se adapte al modo oscuro */
+    body.dark-mode .main-sidebar,
+    body.dark-mode .main-sidebar::before {
+        background-color: var(--dark-sidebar-bg-color, #343a40) !important; /* Color oscuro para el sidebar en modo oscuro */
+    }
+
+    /* Ajuste para el overlay que aparece cuando el sidebar está abierto en móvil */
+    .sidebar-open .main-sidebar {
+        left: 0 !important; /* Asegura que el sidebar esté completamente visible */
+    }
+
+    .sidebar-open .main-header {
+        margin-left: 0 !important; /* Evita que el header se mueva con el sidebar */
+    }
+
+    .sidebar-open .content-wrapper,
+    .sidebar-open .main-footer {
+        margin-left: 0 !important; /* Evita que el contenido se mueva con el sidebar */
+    }
+}
+
+/* Definir variables CSS para los colores del sidebar si no están ya definidas por AdminLTE */
+/* Esto es un fallback, AdminLTE ya debería manejar esto, pero asegura la compatibilidad */
+:root {
+    --sidebar-bg-color: #343a40; /* Color de fondo por defecto del sidebar (oscuro) */
+    --dark-sidebar-bg-color: #343a40; /* Color de fondo del sidebar en modo oscuro */
+}
+
+/* Si usas un tema claro por defecto y el sidebar es claro, ajusta esto */
+body:not(.dark-mode) .main-sidebar,
+body:not(.dark-mode) .main-sidebar::before {
+    background-color: #f8f9fa !important; /* Ejemplo de color claro para el sidebar en modo claro */
+}
+
+/* Asegurar que los enlaces y texto del sidebar sean visibles en ambos modos */
+.main-sidebar .nav-link,
+.main-sidebar .brand-link {
+    color: rgba(255, 255, 255, 0.8) !important; /* Color claro para texto en sidebar oscuro */
+}
+
+body.dark-mode .main-sidebar .nav-link,
+body.dark-mode .main-sidebar .brand-link {
+    color: rgba(255, 255, 255, 0.8) !important; /* Color claro para texto en sidebar oscuro */
+}
+
+body:not(.dark-mode) .main-sidebar .nav-link,
+body:not(.dark-mode) .main-sidebar

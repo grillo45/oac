@@ -22,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('permissions', function (Blueprint $table) {
-            $table->$table->dropColumn('description');
+            $table->dropColumn('description');
         });
     }
 };

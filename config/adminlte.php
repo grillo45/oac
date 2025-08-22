@@ -14,9 +14,9 @@ return [
     |
     */
 
-    'title' => '',
-    'title_prefix' => '',
-    'title_postfix' => '| RiaCAD',
+    'title' => 'MINPPAL',
+    'title_prefix' => 'MINPPAL',
+    'title_postfix' => '|OAC',
 
     /*
     |--------------------------------------------------------------------------
@@ -63,12 +63,12 @@ return [
     |
     */
 
-    'logo' => '', //<b>Ria</b>CAD
-    'logo_img' => 'assets/img/riacad.png',
+    'logo' => '<b>OAC</b>MINPPAL', //<b>OAC</b>CAD
+    'logo_img' => 'assets/img/ministerio-alimentacion-logo.png',
     'logo_img_class' => 'brand-image img-circle elevation-3',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs',
-    'logo_img_alt' => 'RiaCAD Logo',
+    'logo_img_alt' => 'MINPPAL Logo',
 
     /*
     |--------------------------------------------------------------------------
@@ -86,8 +86,8 @@ return [
     'auth_logo' => [
         'enabled' => true,
         'img' => [
-            'path' => 'assets/img/riacad.png',
-            'alt' => 'RiaCAD Logo',
+            'path' => 'assets/img/ministerio-alimentacion-logo.png',
+            'alt' => 'MINPPAL Logo',
             'class' => '',
             'width' => 180,
             'height' => '',
@@ -131,8 +131,8 @@ return [
 
     'usermenu_enabled' => true,
     'usermenu_header' => true,
-    'usermenu_header_class' => 'bg-sky',
-    'usermenu_image' => true,
+    'usermenu_header_class' => 'bg-blue',
+    'usermenu_image' => false,
     'usermenu_desc' => true,
     'usermenu_profile_url' => true,
 
@@ -153,7 +153,7 @@ return [
     'layout_fixed_sidebar' => true,
     'layout_fixed_navbar' => true,
     'layout_fixed_footer' => null,
-    'layout_dark_mode' => null,
+    'layout_dark_mode' => true,
 
     /*
     |--------------------------------------------------------------------------
@@ -167,12 +167,12 @@ return [
     |
     */
 
-    'classes_auth_card' => 'card-outline card-primary',
+    'classes_auth_card' => 'bg-gradient-dark',
     'classes_auth_header' => '',
-    'classes_auth_body' => '',
-    'classes_auth_footer' => '',
+    'classes_auth_body' => 'bg-gradient-dark',
+    'classes_auth_footer' => 'd-none',
     'classes_auth_icon' => '',
-    'classes_auth_btn' => 'btn btn-primary',
+    'classes_auth_btn' => 'btn-flat btn-light',
 
     /*
     |--------------------------------------------------------------------------
@@ -187,14 +187,14 @@ return [
     */
 
     'classes_body' => '',
-    'classes_brand' => '',
+    'classes_brand' => 'bg-blue',
     'classes_brand_text' => '',
     'classes_content_wrapper' => '',
     'classes_content_header' => '',
     'classes_content' => '',
-    'classes_sidebar' => 'sidebar-dark-primary elevation-4',
+    'classes_sidebar' => '',
     'classes_sidebar_nav' => '',
-    'classes_topnav' => 'navbar-white navbar-light',
+    'classes_topnav' => 'navbar-info navbar-light',
     'classes_topnav_nav' => 'navbar-expand',
     'classes_topnav_container' => 'container',
 
@@ -253,7 +253,7 @@ return [
     */
 
     'use_route_url' => false,
-    'dashboard_url' => '/admin',
+    'dashboard_url' => '/',
     'logout_url' => 'logout',
     'login_url' => 'login',
     'register_url' => 'false',
@@ -291,56 +291,191 @@ return [
 
     'menu' => [
         // Navbar items:
-        /*  [
-            'type'         => 'navbar-search',
-            'text'         => 'Buscar...',
-            'topnav_right' => true,
-        ], */
         [
             'type'         => 'fullscreen-widget',
             'topnav_right' => true,
         ],
         [
-            'text'  => 'Dashboard',
-            'route' => 'dashboard',
-            'icon'  => 'fas fa-fw fa-tachometer-alt',
-            'can'   => 'admin.home',
+            'text'         => 'INICIO',
+            'route'        => 'personas.index',
+            'icon'         => 'fas fa-fw fa-home',
+            'icon_color'   => 'blue',
+            'can'          => 'admin.home',
         ],
+
+
+        [   'text' => 'REGISTRAR',
+            'icon' => 'fa fa-star',
+            'icon_color' => 'yellow',
+
+            'submenu'=>[
+                [   'text'         => 'REGISTRAR PERSONA',
+                    'route'        => 'personas.create',
+                    'icon'         => 'fas fa-fw fa-user-plus',
+                    'icon_color' => 'blue',
+                    'label_color' => 'success',
+                    'can'          => 'personas.create',
+                ],
+
+                [
+                    'text'         => 'LISTA DE PERSONAS',
+                    'route'        => 'personas.index',
+                    'icon'         => 'fas fa-fw fa-users',
+                    'icon_color' => 'blue',
+                    'label_color' => 'success',
+                    'can'          => 'personas.index',
+                ]
+            ]
+        ],
+
+        [   'text' => 'GESTION BENEFICIOS',
+            'icon' => 'fa fa-star',
+            'icon_color' => 'yellow',
+
+            'submenu'=>[
+                [   'text'         => 'GESTIONAR BENEFICIOS',
+                    'route'        => 'beneficios.create',
+                    'icon'         => 'fa fa-check-square',
+                    'icon_color' => 'blue',
+                    'label_color' => 'success',
+                    'can'          => 'beneficios.create',
+                ],
+                // ¡NUEVA ENTRADA PARA LA GESTIÓN DE INVENTARIO!
+                [
+                    'text'         => 'GESTIÓN DE INVENTARIO',
+                    'route'        => 'inventario.beneficios',
+                    'icon'         => 'fas fa-fw fa-boxes',
+                    'icon_color'   => 'green',
+                    'can'          => 'inventario.beneficios',
+                ],
+            ]
+        ],
+
         [
-            'text'  => 'Configuración',
+            'text'         => 'ASIGNAR BENEFICIOS',
+            'route'        => 'beneficios.assignment',
+            'icon'         => 'fa fa-check-square',
+            'icon_color' => 'blue',
+            'label_color' => 'success',
+            'can'          => 'beneficios.assignment',
+        ],
+
+        ['header'       => 'CONSULTAS'],
+        [
+            'text'         => 'HISTORICO',
+            'route'        => 'historico.index',
+            'icon'         => 'fa fa-fw fa-history',
+            'icon_color' => 'blue',
+            'label_color' => 'success',
+            'can'          => 'historico.index',
+        ],
+
+
+        [
+            'text'         => 'CONSULTA',
+            'icon'         => 'fa fa-fw fa-search',
+            'icon_color' => 'blue',
+            'label_color' => 'success',
+            'submenu'      => [
+
+                [
+                    'text'  => 'CONSULTA POR BENEFICIO',
+                    'route' => 'consulta.beneficio',
+                    'icon'  => 'fas fa-fw fa-file',
+                    'icon_color' => 'blue',
+                    'can'   => 'consulta.beneficio',
+                ],
+
+                [
+                    'text'  => 'CONSULTA GENERAL',
+                    'route' => 'consulta.general',
+                    'icon'  => 'fas fa-fw fa-file',
+                    'icon_color' => 'blue',
+                    'can'   => 'consulta.general',
+                ],
+                [
+                    'text'  => 'CONSULTA POR PERSONA',
+                    'route' => 'consultas.persona',
+                    'icon'  => 'fas fa-fw fa-user-check',
+                    'icon_color' => 'teal',
+                    'can'   => 'consulta.persona',
+                ],
+                [ // ¡NUEVO ELEMENTO DE MENÚ: Movimientos de Stock!
+                    'text' => 'Movimientos de Stock',
+                    'route' => 'reportes.movimientos_stock', // Usando 'route' para mayor robustez
+                    'icon' => 'fas fa-fw fa-exchange-alt', // Un icono de intercambio o movimiento
+                    'icon_color' => 'purple', // Un color diferente para distinguirlo
+                    'can' => 'reportes.movimientos_stock', // Asumiendo que tendrás un permiso para esto
+                ],
+            ],
+        ],
+
+        // --- INICIO DE LAS NUEVAS RUTAS DE COMUNICACIONES INTERNAS ---
+        ['header' => 'COMUNICACIONES INTERNAS'],
+
+        [
+            'text'     => 'Comunicaciones Internas',
+            'icon'     => 'fas fa-fw fa-envelope',
+            'icon_color' => 'orange',
+            'submenu' => [
+                [
+                    'text'         => 'Gestión de Memos',
+                    'route'        => 'memos.index',
+                    'icon'         => 'fas fa-fw fa-sticky-note',
+                    'icon_color' => 'blue',
+                    'can'          => 'memos.view',
+                ],
+                [
+                    'text'         => 'Gestión de Oficios',
+                    'route'        => 'oficios.index',
+                    'icon'         => 'fas fa-fw fa-file-contract',
+                    'icon_color' => 'green',
+                    'can'          => 'oficios.view',
+                ],
+                [
+                    'text'         => 'Notas de Entrega',
+                    'route'        => 'notas_entrega.index',
+                    'icon'         => 'fas fa-fw fa-truck-loading',
+                    'icon_color' => 'purple',
+                    'can'          => 'notas_entrega.view',
+                ],
+                [
+                    'text'         => 'Notas de Retiro',
+                    'route'        => 'notas_retiro.index',
+                    'icon'         => 'fas fa-fw fa-box-open',
+                    'icon_color' => 'red',
+                    'can'          => 'notas_retiro.view',
+                ],
+            ],
+        ],
+        // --- FIN DE LAS NUEVAS RUTAS DE COMUNICACIONES INTERNAS ---
+
+
+        ['header'       => 'CONFIGURAR USUARIOS'],
+
+        [
+            'text'  => 'CONFIGURACION',
             'icon'  => 'fas fa-fw fa-cog',
             'can'   => 'admin.users.index',
-            'submenu'   => [
+            'submenu'    => [
                 [
-                    'text'  => 'Usuarios',
+                    'text'  => 'USUARIOS',
                     'route' => 'admin.users.index',
                     'icon'  => 'fas fa-fw fa-user',
                     'can'   => 'admin.users.index',
                 ],
                 [
-                    'text'  => 'Roles',
+                    'text'  => 'ROLES',
                     'route' => 'admin.roles.index',
                     'icon'  => 'fas fa-fw fa-users-cog',
                     'can'   => 'admin.roles.index',
                 ],
                 [
-                    'text'  => 'Permisos',
+                    'text'  => 'PERMISOS',
                     'route' => 'admin.permissions.index',
                     'icon'  => 'fas fa-fw fa-lock',
                     'can'   => 'admin.permissions.index',
                 ]
-            ],
-        ],
-        ['header'   => 'account_settings'],
-        [
-            'text'  => 'Mi Cuenta',
-            'icon'  => 'fas fa-fw fa-cog',
-            'submenu'   => [
-                [
-                    'text'  => 'profile',
-                    'route' => 'admin.profiles.index',
-                    'icon'  => 'fas fa-fw fa-user',
-                ],
             ],
         ],
     ],
@@ -381,7 +516,7 @@ return [
 
     'plugins' => [
         'Datatables' => [
-            'active' => false,
+            'active' => true,
             'files' => [
                 [
                     'type' => 'js',
@@ -401,38 +536,34 @@ return [
             ],
         ],
         'Select2' => [
-            'active' => true,
+            'active' => true, // ¡CAMBIADO A TRUE!
             'files' => [
                 [
                     'type' => 'js',
                     'asset' => false,
-                    'location' => '//cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/js/select2.min.js',
+                    'location' => '//cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js',
                 ],
                 [
                     'type' => 'css',
                     'asset' => false,
-                    'location' => '//cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/css/select2.css',
+                    'location' => '//cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css',
                 ],
             ],
         ],
         'Chartjs' => [
-            'active' => false,
-            'files' => [
-                [
-                    'type' => 'js',
-                    'asset' => false,
-                    'location' => '//cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.0/Chart.bundle.min.js',
-                ],
-            ],
-        ],
-        'Sweetalert2' => [
             'active' => true,
             'files' => [
                 [
                     'type' => 'js',
                     'asset' => false,
-                    'location' => '//cdn.jsdelivr.net/npm/sweetalert2@10',
+                    'location' => '//cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js',
                 ],
+            ],
+        ],
+        'Sweetalert2' => [
+            'active' => false, // Lo mantenemos en false porque lo cargas manualmente en app.blade.php
+            'files' => [
+                // Archivos eliminados de aquí, ya se carga en app.blade.php
             ],
         ],
         'Pace' => [
@@ -533,5 +664,5 @@ return [
     |
     */
 
-    'livewire' => false,
+    'livewire' => true, // ¡CAMBIADO A TRUE!
 ];
